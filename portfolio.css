@@ -1,0 +1,342 @@
+
+/* TODO 1: CSS Variables */
+
+:root {
+    --primary: #4caf50;
+    --bg-dark: #0f0f1a;
+    --bg-card: #1a1a2e;
+    --text: #e0e0e0;
+    --radius: 12px;
+    --transition: all 0.3s ease;
+
+    --spacing: 20px;
+}
+
+/* General Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* Navigation */
+
+.header {
+    background: var(--bg-card);
+    padding: 20px 8%;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--text);
+    transition: var(--transition);
+    position: relative;
+}
+
+/* TODO 2: Navigation Hover Effect */
+
+.nav-link::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--primary);
+}
+
+.nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+/* Hero Section */
+
+.hero {
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 50px 20px;
+    background: linear-gradient(
+        135deg,
+        #0f0f1a,
+        #1a1a2e,
+        #243b35
+    );
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero h1 {
+    color: var(--primary);
+    font-size: 38px;
+    animation: fadeInUp 0.8s ease-out both;
+}
+
+.hero h2 {
+    font-size: 25px;
+    margin: 15px 0;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    animation: fadeInUp 0.8s ease-out 0.5s both;
+}
+
+/* TODO 3: Fade In Animation */
+
+@keyframes fadeInUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Buttons */
+
+.main-button {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 25px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+    animation: fadeInUp 0.8s ease-out 0.7s both;
+}
+
+.main-button:hover {
+    background: #388e3c;
+    transform: scale(1.05);
+}
+
+/* Section Titles */
+
+.section-title {
+    text-align: center;
+    color: var(--primary);
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* Skills Section */
+
+.skills-section {
+    padding: 60px 8%;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.skills-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(180px, 1fr)
+    );
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--bg-card);
+    padding: 30px 15px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.skill-card span {
+    font-size: 35px;
+}
+
+.skill-card h3 {
+    color: var(--primary);
+    margin: 10px 0;
+}
+
+/* TODO 4: Skills Hover Effect */
+
+.skill-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 25px rgba(76, 175, 80, 0.4);
+}
+
+/* Projects Section */
+
+.projects-section {
+    padding: 60px 8%;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.projects-container {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 25px;
+}
+
+.project-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius);
+    height: 250px;
+    background: var(--bg-card);
+    transition: var(--transition);
+}
+
+.project-image {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    transition: var(--transition);
+}
+
+.project-one {
+    background: linear-gradient(135deg, #243b55, #141e30);
+}
+
+.project-two {
+    background: linear-gradient(135deg, #134e5e, #71b280);
+}
+
+.project-three {
+    background: linear-gradient(135deg, #42275a, #734b6d);
+}
+
+/* TODO 5: Project Overlay */
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 15, 26, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.project-overlay h3 {
+    color: white;
+    margin-bottom: 15px;
+}
+
+.project-overlay a {
+    background: var(--primary);
+    color: white;
+    padding: 8px 25px;
+    border-radius: var(--radius);
+    transition: var(--transition);
+}
+
+.project-overlay a:hover {
+    transform: scale(1.1);
+    background: #388e3c;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+.project-card:hover .project-image {
+    transform: scale(1.1);
+}
+
+/* TODO 6: Section Animations */
+
+.contact-section {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+
+.contact-section p {
+    margin-bottom: 20px;
+}
+
+/* Footer */
+
+footer {
+    background: var(--bg-card);
+    text-align: center;
+    padding: 20px;
+    color: var(--text);
+    border-top: 2px solid var(--primary);
+}
+
+/* Responsive Design */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
